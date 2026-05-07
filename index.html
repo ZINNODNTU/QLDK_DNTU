@@ -222,6 +222,7 @@
         .result-item { }
         .result-item-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px; }
         .result-item-value { font-size: 15px; font-weight: 600; color: var(--text-main); }
+        .result-item-note { margin-top: 6px; font-size: 12px; color: var(--text-secondary); font-weight: 500; }
         .result-full { grid-column: 1 / -1; }
         .result-badge { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 5px; }
 
@@ -415,6 +416,7 @@
                 <div class="result-item result-full">
                     <div class="result-item-label">Lượt trực TNXK</div>
                     <div class="result-item-value" id="publicResultTNXK">0 lượt</div>
+                    <div class="result-item-note" id="publicResultTNXKNote"></div>
                 </div>
             </div>
             <div style="text-align: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border);">
@@ -693,7 +695,7 @@
         STUDENTS: "https://script.googleusercontent.com/macros/echo?user_content_key=AWDtjMX9FLp4oX3vJaTj90qTFvr0t-Sgf7W3dNNk3C6j7GNu6f_hBlw14IBFpy7yfvlo2uveSNNzvL6AWoNAP9FvkDUnXMqO42ilbyvlL8PLSga4NxSbfAsR0pkDG2-eOdAIKevqMaGMKuXDIjPpyOMGBKsh846Us9462ZqhmvosEk7LiTy9X9ZfX-2V1u7ex25Mjx0X5icv-SSDkUVQ4jYVBq7H25tBiQK5n77qHXVYY35JXBcPT664cDQnAXUf-SGuzEv4mzf1WlPHscvgufS_UqR8ItduyQ&lib=MnZ-BH3wxLX8N8Jnfkq6uN9GlEg2Jk7c7",
         BOOKS: "https://opensheet.elk.sh/12BNuvpjajh81Dsuuo_6NdROegNgu6reCp8KYttTnprc/TONG HOP",
         VIOLATIONS: "https://opensheet.elk.sh/110EmYT7ecjpCMw-LcLtTDx0iYpWraR8jwbAIK_9Jyew/VIPHAM",
-        TNXK: "https://opensheet.elk.sh/1WagQ3FSkESeaYWZurfH2XmjXKB7TdSTxa29k4-nNceM/TONG HOP",
+        TNXK: "https://opensheet.elk.sh/1WagQ3FSkESeaYWZurfH2XmjXKB7TdSTxa29k4-nNceM/KET%20QUA",
         ATTENDANCE: "https://script.googleusercontent.com/macros/echo?user_content_key=AWDtjMX6EX-Qc2vwYNsFz1L6GE8Qfwe4ymW38EwKua1tv85RtyezoMEE3FOcpKZtJI9wfi87sNd6wtEFwAD1kDSiRzuH6BHzs4KCXuG6pUqdiUA1ELfgUpyAgFh7D5f8ADTcD3nCEDkdpr-QiqwE-e-ooRUueDNexwdaGGy037Zb5Wu2j3SGAW-30rn4_1c3NWvaqA8H_g3Vjt0zwvitXkSlrNDoe_xCTKgMCGggWk2r5cbp0NLecqmRCAp2HKQisX1eHz4NS5PKycNkXqfwcew3AxvL6YtLsQ&lib=MyGv6BSmZqHMfAVEPbzjET141DSydvJkJ",
         ACCOUNTS: ACCOUNTS_API_URL
     };
@@ -711,7 +713,9 @@
         BOOK_STATUS: "Đã nộp sổ Đoàn",
         VIO_MSSV: "MSSV",
         VIO_CONTENT: "Ghi chú",
-        TNXK_MSSV: "MSSV"
+        TNXK_MSSV: "MSSV",
+        TNXK_DATE: "Ngày",
+        TNXK_CHECKIN: "Điểm danh"
     };
 
     let globalData = [];
@@ -758,22 +762,36 @@
             });
 
             const tnxkMap = {};
+            const TNXK_START_DATE = new Date(2025, 11, 29); // 29/12/2025
+            
+            const parseVNDate = (dateText) => {
+                const match = dateText.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+                if (!match) return null;
+                const day = parseInt(match[1], 10);
+                const month = parseInt(match[2], 10);
+                const year = parseInt(match[3].length === 2 ? `20${match[3]}` : match[3], 10);
+                const date = new Date(year, month - 1, day);
+                return Number.isNaN(date.getTime()) ? null : date;
+            };
+            
             tnxkData.forEach(item => {
                 const mssv = item[COLS.TNXK_MSSV]?.toString().trim();
                 if (!mssv) return;
-                if (!tnxkMap[mssv]) tnxkMap[mssv] = 0;
-                const totalKey = Object.keys(item).find(k => k.includes("Tổng") || k.includes("Số lần"));
-                if (totalKey && !isNaN(parseInt(item[totalKey]))) {
-                    tnxkMap[mssv] += parseInt(item[totalKey]);
-                } else {
-                    let rowCount = 0;
-                    Object.keys(item).forEach(key => {
-                        const val = item[key]?.toString().toLowerCase().trim();
-                        if (['x','1','v'].includes(val)) rowCount++;
-                    });
-                    tnxkMap[mssv] += rowCount;
+
+                const diemDanh = item[COLS.TNXK_CHECKIN]?.toString().toLowerCase().trim();
+                const ngayText = item[COLS.TNXK_DATE]?.toString().trim() || "";
+                const ngayDate = parseVNDate(ngayText);
+
+                // Đồng bộ 100% logic với bxh.html: chỉ đếm bản ghi có ngày hợp lệ >= 29/12/2025
+                if (!ngayDate || ngayDate < TNXK_START_DATE) return;
+
+                if (["x", "1", "v"].includes(diemDanh)) {
+                    tnxkMap[mssv] = (tnxkMap[mssv] || 0) + 1;
                 }
             });
+            
+            console.log('TNXK Map (từ 29/12/2025):', tnxkMap);
+            console.log('Tổng sinh viên có TNXK:', Object.keys(tnxkMap).filter(k => tnxkMap[k] > 0).length);
 
             const seen = new Set();
            globalData = students.filter(s => {
@@ -1438,7 +1456,8 @@
                 dob: foundStudent[COLS.DOB]?.toString()?.trim() || '',
                 bookCode: 'MISSING',
                 bookLabel: 'Chưa nộp',
-                tnxkCount: 0
+                tnxkCount: 0,
+                tnxkDateRange: ''
             };
 
             const bookInfo = books.find(b => b[COLS.BOOK_MSSV]?.toString().trim() === mssv);
@@ -1455,12 +1474,39 @@
             }
 
             const tnxkInfo = tnxkData.filter(item => item[COLS.TNXK_MSSV]?.toString().trim() === mssv);
+            const tnxkDates = [];
+            const TNXK_START_DATE = new Date(2025, 11, 29); // 29/12/2025
+            
+            const parseVNDate = (dateText) => {
+                const match = dateText.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+                if (!match) return null;
+                const day = parseInt(match[1], 10);
+                const month = parseInt(match[2], 10);
+                const year = parseInt(match[3].length === 2 ? `20${match[3]}` : match[3], 10);
+                const date = new Date(year, month - 1, day);
+                return Number.isNaN(date.getTime()) ? null : date;
+            };
+            const formatVNDate = (date) => date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
             tnxkInfo.forEach(item => {
-                const totalKey = Object.keys(item).find(k => k.includes('Tổng') || k.includes('Số lần'));
-                if (totalKey && !isNaN(parseInt(item[totalKey]))) {
-                    student.tnxkCount += parseInt(item[totalKey]);
+                const diemDanh = item[COLS.TNXK_CHECKIN]?.toString().toLowerCase().trim();
+                const ngayText = item[COLS.TNXK_DATE]?.toString().trim() || '';
+                const ngayDate = parseVNDate(ngayText);
+
+                if (!ngayDate || ngayDate < TNXK_START_DATE) return;
+
+                if (['x', '1', 'v'].includes(diemDanh)) {
+                    student.tnxkCount++;
+                    tnxkDates.push(ngayDate);
                 }
             });
+
+            if (tnxkDates.length) {
+                tnxkDates.sort((a, b) => a - b);
+                student.tnxkDateRange = `Hệ thống ghi nhận TNXK từ ngày ${formatVNDate(tnxkDates[0])} đến ngày ${formatVNDate(tnxkDates[tnxkDates.length - 1])}.`;
+            } else {
+                student.tnxkDateRange = 'Hệ thống ghi nhận TNXK từ ngày 29/12/2025 đến hiện tại.';
+            }
 
             const vios = violations.filter(v => v[COLS.VIO_MSSV]?.toString().trim() === mssv);
             if (!student.tnxkCount && vios.length) {
@@ -1497,6 +1543,7 @@
             : `<span class="result-badge st-missing"><span class="tag-dot"></span> ${student.bookLabel}</span>`;
         document.getElementById('publicResultBook').innerHTML = bookHtml;
         document.getElementById('publicResultTNXK').textContent = student.tnxkCount > 0 ? `${student.tnxkCount} lượt` : 'Chưa tham gia';
+        document.getElementById('publicResultTNXKNote').textContent = student.tnxkDateRange || '';
     }
 
     // Khởi động ứng dụng
@@ -1504,3 +1551,4 @@
 </script>
 </body>
 </html>
+
