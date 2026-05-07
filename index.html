@@ -225,10 +225,33 @@
         .result-full { grid-column: 1 / -1; }
         .result-badge { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 5px; }
 
+        /* USER GUIDE */
+        .guide-link { color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .guide-link:hover { color: var(--primary-dark); }
+        .guide-hero { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; margin-bottom: 20px; }
+        .guide-hero h2 { font-size: 26px; color: var(--primary-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .guide-hero p { color: var(--text-secondary); font-size: 15px; }
+        .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+        .guide-card h3 { font-size: 20px; margin-bottom: 16px; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .guide-card h3 i { color: var(--primary); }
+        .guide-list { display: grid; gap: 12px; list-style: none; counter-reset: guide-step; }
+        .guide-list li { position: relative; padding-left: 42px; color: var(--text-main); }
+        .guide-list li::before { counter-increment: guide-step; content: counter(guide-step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-light); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+        .guide-list strong { display: block; margin-bottom: 2px; }
+        .guide-note { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--warning-bg); color: #92400e; border: 1px solid #fde68a; font-size: 13px; }
+        .guide-message { margin-top: 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 14px; padding: 16px; color: var(--text-main); }
+        .guide-message h4 { font-size: 15px; margin-bottom: 10px; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+        .guide-message p { margin-bottom: 10px; }
+        .guide-message p:last-child { margin-bottom: 0; }
+        .site-footer { margin: 32px 0 0; padding: 18px 12px; text-align: center; color: var(--text-secondary); font-size: 13px; font-weight: 600; border-top: 1px solid var(--border); }
+        .site-footer i { color: var(--primary); margin-right: 6px; }
+
         @media (max-width: 1024px) {
             .stats-grid { grid-template-columns: repeat(3, 1fr); }
             .header-content { align-items: flex-start; gap: 12px; }
             .header-content > div:last-child { flex-wrap: wrap; justify-content: flex-end; gap: 10px !important; }
+            .guide-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 768px) {
@@ -259,6 +282,9 @@
             .modal-box { padding: 20px; margin-top: 16px; }
             .modal-actions { flex-direction: column-reverse; }
             .modal-actions .btn { width: 100%; }
+            .guide-hero { padding: 20px; }
+            .guide-hero h2 { font-size: 22px; }
+            .guide-card { padding: 18px; }
         }
 
         @media (max-width: 480px) {
@@ -312,6 +338,10 @@
                     <a href="#" onclick="switchToPublicLookup(); return false;" style="color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 600;">
                         <i class="fa-solid fa-magnifying-glass"></i> Sinh viên tự tra cứu thông tin
                     </a>
+                    <br><br>
+                    <a href="#userGuide" onclick="showGuideFromLogin(); return false;" class="guide-link">
+                        <i class="fa-solid fa-circle-question"></i> Xem hướng dẫn đăng nhập và sử dụng
+                    </a>
                 </div>
             </form>
         </div>
@@ -343,6 +373,10 @@
                     <span>Tra cứu</span>
                 </button>
                 <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
+                    <a href="#userGuide" onclick="showGuideFromLogin(); return false;" class="guide-link" style="margin-bottom: 14px;">
+                        <i class="fa-solid fa-circle-question"></i> Xem hướng dẫn tra cứu
+                    </a>
+                    <br>
                     <a href="#" onclick="switchToSecretaryLogin(); return false;" style="color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 600;">
                         <i class="fa-solid fa-arrow-left"></i> Quay lại đăng nhập bí thư
                     </a>
@@ -387,6 +421,39 @@
                 <button onclick="switchToPublicLookup()" class="btn btn-outline" style="width: 100%; height: 44px;">
                     <i class="fa-solid fa-arrow-left"></i> Tra cứu lại
                 </button>
+            </div>
+        </div>
+
+        <!-- HƯỚNG DẪN NHANH TRƯỚC KHI ĐĂNG NHẬP -->
+        <div class="login-box" id="loginGuideBox" style="display: none; max-width: 620px;">
+            <div class="login-header">
+                <div class="brand-icon"><i class="fa-solid fa-circle-question"></i></div>
+                <h2>Hướng dẫn đăng nhập và sử dụng</h2>
+                <p>Dành cho Bí thư Chi đoàn và sinh viên</p>
+            </div>
+            <div class="guide-card" style="box-shadow: none; padding: 0; border: none;">
+                <h3><i class="fa-solid fa-user-tie"></i> Bí thư Chi đoàn</h3>
+                <ol class="guide-list">
+                    <li><strong>Đăng nhập</strong> Nhập tên đăng nhập và mật khẩu do quản trị viên cấp, sau đó bấm <b>Đăng nhập</b>. Nếu thông tin không đúng, kiểm tra lại chữ hoa/thường và liên hệ quản trị viên.</li>
+                    <li><strong>Xem dữ liệu lớp phụ trách</strong> Sau khi đăng nhập, hệ thống tự hiển thị dữ liệu theo quyền tài khoản. Bí thư thường chỉ xem chi đoàn của mình; quản trị viên xem toàn bộ.</li>
+                    <li><strong>Tìm kiếm và lọc danh sách</strong> Sử dụng ô tìm kiếm theo họ tên/MSSV, bộ lọc chi đoàn và nhóm sinh viên để theo dõi trạng thái sổ đoàn, TNXK hoặc sinh viên chưa nộp sổ.</li>
+                    <li><strong>Theo dõi nghiệp vụ</strong> Mở các tab <b>Vi phạm</b>, <b>Khó khăn</b>, <b>Sinh hoạt</b> và <b>Báo cáo</b> để kiểm tra nhanh các nội dung cần xử lý.</li>
+                    <li><strong>Xuất và lưu báo cáo</strong> Bấm <b>Excel</b> hoặc <b>PDF</b> tại từng tab để tải danh sách/báo cáo phục vụ tổng hợp, đối chiếu và lưu trữ.</li>
+                    <li><strong>Bảo mật tài khoản</strong> Bấm <b>Đổi mật khẩu</b> để cập nhật mật khẩu mới tối thiểu 6 chữ số; luôn bấm <b>Đăng xuất</b> khi dùng xong trên máy dùng chung.</li>
+                </ol>
+                <h3 style="margin-top: 20px;"><i class="fa-solid fa-user-graduate"></i> Sinh viên</h3>
+                <ol class="guide-list">
+                    <li><strong>Mở chức năng tra cứu</strong> Tại màn hình đăng nhập, bấm <b>Sinh viên tự tra cứu thông tin</b>. Sinh viên không cần tài khoản đăng nhập.</li>
+                    <li><strong>Nhập thông tin xác thực</strong> Điền đầy đủ họ và tên, mã số sinh viên và ngày sinh theo định dạng <b>DD/MM/YYYY</b>, ví dụ <b>10/12/2003</b>.</li>
+                    <li><strong>Tra cứu kết quả</strong> Bấm <b>Tra cứu</b> để xem chi đoàn, giới tính, số điện thoại, ngày sinh, trạng thái sổ đoàn và lượt trực TNXK.</li>
+                    <li><strong>Nhập lại khi sai thông tin</strong> Nếu hệ thống báo không tìm thấy, kiểm tra dấu tiếng Việt, khoảng trắng, MSSV và định dạng ngày sinh rồi bấm tra cứu lại.</li>
+                    <li><strong>Báo sai sót dữ liệu</strong> Nếu kết quả chưa đúng, liên hệ Bí thư Chi đoàn để được kiểm tra và cập nhật từ dữ liệu nguồn.</li>
+                </ol>
+            </div>
+            <div style="text-align: center; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);">
+                <a href="#" onclick="switchToSecretaryLogin(); return false;" class="guide-link">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại đăng nhập bí thư
+                </a>
             </div>
         </div>
 
@@ -479,6 +546,7 @@
             <div class="nav-item" onclick="switchTab('difficulty', this)"><i class="fa-solid fa-heart"></i> Khó khăn</div>
             <div class="nav-item" onclick="switchTab('attendance', this)"><i class="fa-solid fa-calendar-check"></i> Sinh hoạt</div>
             <div class="nav-item" onclick="switchTab('stats', this)"><i class="fa-solid fa-chart-pie"></i> Báo cáo</div>
+            <div class="nav-item" onclick="switchTab('guide', this)"><i class="fa-solid fa-circle-question"></i> Hướng dẫn</div>
         </div>
 
         <!-- VIEW: LIST -->
@@ -607,9 +675,62 @@
             <div class="table-wrapper"><div class="table-scroll"><table id="statsTable"><thead><tr><th>STT</th><th>Chi đoàn</th><th>Tổng SV</th><th>Nam</th><th>Nữ</th><th>Lượt trực</th><th>Lỗi</th><th>Đã nộp sổ (Sổ/SS)</th></tr></thead><tbody id="tbodyStats"></tbody></table></div></div>
         </div>
 
+        <!-- VIEW: GUIDE -->
+        <div id="guideView" class="view-section">
+            <div class="guide-hero" id="userGuide">
+                <h2><i class="fa-solid fa-circle-question"></i> Hướng dẫn đăng nhập và sử dụng</h2>
+                <p>Tài liệu hướng dẫn dành cho Bí thư Chi đoàn và sinh viên khi đăng nhập, tra cứu, theo dõi dữ liệu và xuất báo cáo trên hệ thống quản lý đoàn viên.</p>
+            </div>
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <h3><i class="fa-solid fa-user-tie"></i> Dành cho Bí thư Chi đoàn</h3>
+                    <ol class="guide-list">
+                        <li><strong>Đăng nhập hệ thống</strong> Nhập tên đăng nhập và mật khẩu do quản trị viên cấp, sau đó bấm <b>Đăng nhập</b>. Nếu đăng nhập không thành công, kiểm tra lại thông tin hoặc liên hệ quản trị viên.</li>
+                        <li><strong>Xem dữ liệu tổng hợp</strong> Tab <b>Tổng hợp</b> hiển thị danh sách sinh viên, số lượt trực TNXK, trạng thái sổ đoàn và số lỗi vi phạm. Các thẻ thống kê phía trên giúp theo dõi nhanh tổng số sinh viên, vi phạm, khó khăn, TNXK và sổ đoàn.</li>
+                        <li><strong>Lọc và tìm kiếm</strong> Dùng ô tìm kiếm theo tên/MSSV, chọn một hoặc nhiều chi đoàn, hoặc lọc theo nhóm đã nộp sổ, chưa nộp sổ, thành viên TNXK để thu hẹp dữ liệu cần xem.</li>
+                        <li><strong>Theo dõi các nhóm cần xử lý</strong> Vào tab <b>Vi phạm</b> để xem sinh viên có lỗi, tab <b>Khó khăn</b> để nắm hoàn cảnh cần hỗ trợ, tab <b>Sinh hoạt</b> để theo dõi biên bản/minh chứng theo tháng và tab <b>Báo cáo</b> để xem tổng hợp theo chi đoàn.</li>
+                        <li><strong>Xuất báo cáo</strong> Bấm <b>Excel</b> hoặc <b>PDF</b> tại từng tab để tải danh sách/báo cáo đang xem. Trước khi xuất, nên lọc đúng chi đoàn hoặc nhóm dữ liệu cần báo cáo.</li>
+                        <li><strong>Quản lý tài khoản</strong> Bấm <b>Đổi mật khẩu</b> để cập nhật mật khẩu mới tối thiểu 6 chữ số, không chia sẻ mật khẩu cho người khác và bấm <b>Đăng xuất</b> khi sử dụng xong.</li>
+                    </ol>
+                    <div class="guide-note"><i class="fa-solid fa-triangle-exclamation"></i> Bí thư thường chỉ xem dữ liệu của chi đoàn mình; tài khoản quản trị viên có thể xem toàn bộ dữ liệu. Khi phát hiện dữ liệu sai, cần đối chiếu nguồn trước khi báo cập nhật.</div>
+                    <div class="guide-message">
+                        <h4><i class="fa-solid fa-paper-plane"></i> Nội dung mẫu gửi Bí thư Chi đoàn</h4>
+                        <p><b>Kính gửi các đồng chí Bí thư Chi đoàn,</b></p>
+                        <p>Đoàn khoa thông báo triển khai hệ thống quản lý đoàn viên trực tuyến nhằm hỗ trợ theo dõi thông tin sinh viên, trạng thái sổ đoàn, lượt trực TNXK, vi phạm, hoàn cảnh khó khăn và tình hình sinh hoạt chi đoàn.</p>
+                        <p>Các đồng chí vui lòng đăng nhập bằng tài khoản được cấp, kiểm tra dữ liệu chi đoàn phụ trách, rà soát các mục cần xử lý và xuất báo cáo khi có yêu cầu. Trường hợp phát hiện thông tin chưa chính xác, vui lòng tổng hợp và phản hồi để được cập nhật dữ liệu nguồn.</p>
+                        <p><b>Lưu ý:</b> Không chia sẻ tài khoản cho người khác; sau khi sử dụng trên máy dùng chung cần bấm <b>Đăng xuất</b>.</p>
+                    </div>
+                    <footer class="site-footer no-pdf">
+                        <i class="fa-solid fa-copyright"></i> Bản quyền thuộc về Đoàn khoa CNTT-TT
+                    </footer>
+            
+                </div>
+                <div class="guide-card">
+                    <h3><i class="fa-solid fa-user-graduate"></i> Dành cho Sinh viên</h3>
+                    <ol class="guide-list">
+                        <li><strong>Mở màn hình tra cứu</strong> Tại màn hình đăng nhập, bấm <b>Sinh viên tự tra cứu thông tin</b>. Sinh viên không cần tài khoản đăng nhập.</li>
+                        <li><strong>Nhập thông tin xác thực</strong> Điền họ tên, mã số sinh viên và ngày sinh đúng định dạng <b>DD/MM/YYYY</b>. Nên nhập đúng dấu tiếng Việt và kiểm tra khoảng trắng thừa.</li>
+                        <li><strong>Thực hiện tra cứu</strong> Bấm <b>Tra cứu</b> và chờ hệ thống đối chiếu dữ liệu. Hệ thống chỉ trả kết quả khi họ tên, MSSV và ngày sinh khớp dữ liệu nguồn.</li>
+                        <li><strong>Xem kết quả</strong> Kiểm tra chi đoàn, giới tính, số điện thoại, ngày sinh, trạng thái sổ đoàn và lượt trực TNXK.</li>
+                        <li><strong>Tra cứu lại</strong> Bấm <b>Tra cứu lại</b> nếu cần kiểm tra thông tin khác hoặc nhập lại khi sai dữ liệu. Nếu không tìm thấy, hãy kiểm tra định dạng ngày sinh và mã số sinh viên.</li>
+                        <li><strong>Báo sai sót</strong> Nếu thông tin chưa đúng, liên hệ Bí thư Chi đoàn để được kiểm tra và cập nhật dữ liệu nguồn.</li>
+                    </ol>
+                    <div class="guide-note"><i class="fa-solid fa-circle-info"></i> Sinh viên không cần đăng nhập; thông tin tra cứu chỉ dùng để đối chiếu cá nhân và không thay thế thông báo chính thức từ Khoa/Đoàn khoa.</div>
+                    <div class="guide-message">
+                        <h4><i class="fa-solid fa-paper-plane"></i> Nội dung mẫu gửi sinh viên</h4>
+                        <p><b>Thông báo đến các bạn sinh viên,</b></p>
+                        <p>Hiện hệ thống tra cứu thông tin đoàn viên đã được mở để sinh viên tự kiểm tra thông tin cá nhân, chi đoàn, số điện thoại, ngày sinh, trạng thái sổ đoàn và lượt trực TNXK.</p>
+                        <p>Các bạn truy cập hệ thống, chọn <b>Sinh viên tự tra cứu thông tin</b>, sau đó nhập đúng họ tên, mã số sinh viên và ngày sinh theo định dạng <b>DD/MM/YYYY</b>. Nếu hệ thống không tìm thấy dữ liệu, vui lòng kiểm tra lại dấu tiếng Việt, khoảng trắng, MSSV và ngày sinh.</p>
+                        <p>Nếu phát hiện thông tin chưa đúng, các bạn liên hệ Bí thư Chi đoàn để được ghi nhận và kiểm tra cập nhật.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
     </div>
 <img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fzinnodntu.github.io%2FQLDK_DNTU%2F&label=Lượt%20truy%20cập&labelColor=%2337d67a&countColor=%23263238&style=flat" />
+
 <script>
     // ==================== CẤU HÌNH API ====================
     // CHỈ ẨN URL ACCOUNTS - CÁC API KHÁC GIỮ NGUYÊN
@@ -1314,7 +1435,15 @@
         document.getElementById('secretaryLoginBox').style.display = 'block';
         document.getElementById('publicLookupBox').style.display = 'none';
         document.getElementById('publicResultBox').style.display = 'none';
+        document.getElementById('loginGuideBox').style.display = 'none';
         document.getElementById('loginError').classList.remove('show');
+    }
+
+    function showGuideFromLogin() {
+        document.getElementById('secretaryLoginBox').style.display = 'none';
+        document.getElementById('publicLookupBox').style.display = 'none';
+        document.getElementById('publicResultBox').style.display = 'none';
+        document.getElementById('loginGuideBox').style.display = 'block';
     }
 
     async function handlePublicLookup(event) {
