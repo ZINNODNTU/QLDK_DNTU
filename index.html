@@ -546,7 +546,6 @@
             <div class="nav-item" onclick="switchTab('difficulty', this)"><i class="fa-solid fa-heart"></i> Khó khăn</div>
             <div class="nav-item" onclick="switchTab('attendance', this)"><i class="fa-solid fa-calendar-check"></i> Sinh hoạt</div>
             <div class="nav-item" onclick="switchTab('stats', this)"><i class="fa-solid fa-chart-pie"></i> Báo cáo</div>
-            <div class="nav-item" onclick="switchTab('guide', this)"><i class="fa-solid fa-circle-question"></i> Hướng dẫn</div>
         </div>
 
         <!-- VIEW: LIST -->
@@ -675,58 +674,9 @@
             <div class="table-wrapper"><div class="table-scroll"><table id="statsTable"><thead><tr><th>STT</th><th>Chi đoàn</th><th>Tổng SV</th><th>Nam</th><th>Nữ</th><th>Lượt trực</th><th>Lỗi</th><th>Đã nộp sổ (Sổ/SS)</th></tr></thead><tbody id="tbodyStats"></tbody></table></div></div>
         </div>
 
-        <!-- VIEW: GUIDE -->
-        <div id="guideView" class="view-section">
-            <div class="guide-hero" id="userGuide">
-                <h2><i class="fa-solid fa-circle-question"></i> Hướng dẫn đăng nhập và sử dụng</h2>
-                <p>Tài liệu hướng dẫn dành cho Bí thư Chi đoàn và sinh viên khi đăng nhập, tra cứu, theo dõi dữ liệu và xuất báo cáo trên hệ thống quản lý đoàn viên.</p>
-            </div>
-            <div class="guide-grid">
-                <div class="guide-card">
-                    <h3><i class="fa-solid fa-user-tie"></i> Dành cho Bí thư Chi đoàn</h3>
-                    <ol class="guide-list">
-                        <li><strong>Đăng nhập hệ thống</strong> Nhập tên đăng nhập và mật khẩu do quản trị viên cấp, sau đó bấm <b>Đăng nhập</b>. Nếu đăng nhập không thành công, kiểm tra lại thông tin hoặc liên hệ quản trị viên.</li>
-                        <li><strong>Xem dữ liệu tổng hợp</strong> Tab <b>Tổng hợp</b> hiển thị danh sách sinh viên, số lượt trực TNXK, trạng thái sổ đoàn và số lỗi vi phạm. Các thẻ thống kê phía trên giúp theo dõi nhanh tổng số sinh viên, vi phạm, khó khăn, TNXK và sổ đoàn.</li>
-                        <li><strong>Lọc và tìm kiếm</strong> Dùng ô tìm kiếm theo tên/MSSV, chọn một hoặc nhiều chi đoàn, hoặc lọc theo nhóm đã nộp sổ, chưa nộp sổ, thành viên TNXK để thu hẹp dữ liệu cần xem.</li>
-                        <li><strong>Theo dõi các nhóm cần xử lý</strong> Vào tab <b>Vi phạm</b> để xem sinh viên có lỗi, tab <b>Khó khăn</b> để nắm hoàn cảnh cần hỗ trợ, tab <b>Sinh hoạt</b> để theo dõi biên bản/minh chứng theo tháng và tab <b>Báo cáo</b> để xem tổng hợp theo chi đoàn.</li>
-                        <li><strong>Xuất báo cáo</strong> Bấm <b>Excel</b> hoặc <b>PDF</b> tại từng tab để tải danh sách/báo cáo đang xem. Trước khi xuất, nên lọc đúng chi đoàn hoặc nhóm dữ liệu cần báo cáo.</li>
-                        <li><strong>Quản lý tài khoản</strong> Bấm <b>Đổi mật khẩu</b> để cập nhật mật khẩu mới tối thiểu 6 chữ số, không chia sẻ mật khẩu cho người khác và bấm <b>Đăng xuất</b> khi sử dụng xong.</li>
-                    </ol>
-                    <div class="guide-note"><i class="fa-solid fa-triangle-exclamation"></i> Bí thư thường chỉ xem dữ liệu của chi đoàn mình; tài khoản quản trị viên có thể xem toàn bộ dữ liệu. Khi phát hiện dữ liệu sai, cần đối chiếu nguồn trước khi báo cập nhật.</div>
-                    <div class="guide-message">
-                        <h4><i class="fa-solid fa-paper-plane"></i> Nội dung mẫu gửi Bí thư Chi đoàn</h4>
-                        <p><b>Kính gửi các đồng chí Bí thư Chi đoàn,</b></p>
-                        <p>Đoàn khoa thông báo triển khai hệ thống quản lý đoàn viên trực tuyến nhằm hỗ trợ theo dõi thông tin sinh viên, trạng thái sổ đoàn, lượt trực TNXK, vi phạm, hoàn cảnh khó khăn và tình hình sinh hoạt chi đoàn.</p>
-                        <p>Các đồng chí vui lòng đăng nhập bằng tài khoản được cấp, kiểm tra dữ liệu chi đoàn phụ trách, rà soát các mục cần xử lý và xuất báo cáo khi có yêu cầu. Trường hợp phát hiện thông tin chưa chính xác, vui lòng tổng hợp và phản hồi để được cập nhật dữ liệu nguồn.</p>
-                        <p><b>Lưu ý:</b> Không chia sẻ tài khoản cho người khác; sau khi sử dụng trên máy dùng chung cần bấm <b>Đăng xuất</b>.</p>
-                    </div>
-                    <footer class="site-footer no-pdf">
-                        <i class="fa-solid fa-copyright"></i> Bản quyền thuộc về Đoàn khoa CNTT-TT
-                    </footer>
-            
-                </div>
-                <div class="guide-card">
-                    <h3><i class="fa-solid fa-user-graduate"></i> Dành cho Sinh viên</h3>
-                    <ol class="guide-list">
-                        <li><strong>Mở màn hình tra cứu</strong> Tại màn hình đăng nhập, bấm <b>Sinh viên tự tra cứu thông tin</b>. Sinh viên không cần tài khoản đăng nhập.</li>
-                        <li><strong>Nhập thông tin xác thực</strong> Điền họ tên, mã số sinh viên và ngày sinh đúng định dạng <b>DD/MM/YYYY</b>. Nên nhập đúng dấu tiếng Việt và kiểm tra khoảng trắng thừa.</li>
-                        <li><strong>Thực hiện tra cứu</strong> Bấm <b>Tra cứu</b> và chờ hệ thống đối chiếu dữ liệu. Hệ thống chỉ trả kết quả khi họ tên, MSSV và ngày sinh khớp dữ liệu nguồn.</li>
-                        <li><strong>Xem kết quả</strong> Kiểm tra chi đoàn, giới tính, số điện thoại, ngày sinh, trạng thái sổ đoàn và lượt trực TNXK.</li>
-                        <li><strong>Tra cứu lại</strong> Bấm <b>Tra cứu lại</b> nếu cần kiểm tra thông tin khác hoặc nhập lại khi sai dữ liệu. Nếu không tìm thấy, hãy kiểm tra định dạng ngày sinh và mã số sinh viên.</li>
-                        <li><strong>Báo sai sót</strong> Nếu thông tin chưa đúng, liên hệ Bí thư Chi đoàn để được kiểm tra và cập nhật dữ liệu nguồn.</li>
-                    </ol>
-                    <div class="guide-note"><i class="fa-solid fa-circle-info"></i> Sinh viên không cần đăng nhập; thông tin tra cứu chỉ dùng để đối chiếu cá nhân và không thay thế thông báo chính thức từ Khoa/Đoàn khoa.</div>
-                    <div class="guide-message">
-                        <h4><i class="fa-solid fa-paper-plane"></i> Nội dung mẫu gửi sinh viên</h4>
-                        <p><b>Thông báo đến các bạn sinh viên,</b></p>
-                        <p>Hiện hệ thống tra cứu thông tin đoàn viên đã được mở để sinh viên tự kiểm tra thông tin cá nhân, chi đoàn, số điện thoại, ngày sinh, trạng thái sổ đoàn và lượt trực TNXK.</p>
-                        <p>Các bạn truy cập hệ thống, chọn <b>Sinh viên tự tra cứu thông tin</b>, sau đó nhập đúng họ tên, mã số sinh viên và ngày sinh theo định dạng <b>DD/MM/YYYY</b>. Nếu hệ thống không tìm thấy dữ liệu, vui lòng kiểm tra lại dấu tiếng Việt, khoảng trắng, MSSV và ngày sinh.</p>
-                        <p>Nếu phát hiện thông tin chưa đúng, các bạn liên hệ Bí thư Chi đoàn để được ghi nhận và kiểm tra cập nhật.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+        <footer class="site-footer no-pdf">
+            <i class="fa-solid fa-copyright"></i> Bản quyền thuộc về Đoàn khoa CNTT-TT
+        </footer>
 
     </div>
 <img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fzinnodntu.github.io%2FQLDK_DNTU%2F&label=Lượt%20truy%20cập&labelColor=%2337d67a&countColor=%23263238&style=flat" />
