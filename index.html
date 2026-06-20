@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hệ thống Quản lý Sinh viên Khoa CNTT-TT</title>
+    <title>Hệ thống Quản lý Sinh viên Khoa CNTT, DNTU</title>
     
     <!-- Font & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Export libraries: tải khi cần để tăng tốc mở trang -->
-    <script defer src="https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Export libraries được tải khi bấm xuất file để mở trang nhanh hơn -->
 
     <style>
 :root {
@@ -148,7 +146,7 @@ body {
 /* STATS */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin: 24px 0;
 }
@@ -578,26 +576,6 @@ tbody tr:hover td {
     font-weight: 800;
 }
 
-.vio-badge {
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 900;
-}
-
-.vio-yes {
-    background: var(--danger);
-    color: white;
-}
-
-.vio-no {
-    color: #94a3b8;
-    background: #f1f5f9;
-}
 
 .check-icon {
     color: var(--success);
@@ -1652,7 +1630,7 @@ tbody tr:hover td {
                     <li><strong>Đăng nhập</strong> Nhập tên đăng nhập và mật khẩu do quản trị viên cấp, sau đó bấm <b>Đăng nhập</b>. Nếu thông tin không đúng, kiểm tra lại chữ hoa/thường và liên hệ quản trị viên.</li>
                     <li><strong>Xem dữ liệu lớp phụ trách</strong> Sau khi đăng nhập, hệ thống tự hiển thị dữ liệu theo quyền tài khoản. Bí thư thường chỉ xem chi đoàn của mình; quản trị viên xem toàn bộ.</li>
                     <li><strong>Tìm kiếm và lọc danh sách</strong> Sử dụng ô tìm kiếm theo họ tên/MSSV, bộ lọc chi đoàn và nhóm sinh viên để theo dõi trạng thái sổ đoàn, TNXK hoặc sinh viên chưa nộp sổ.</li>
-                    <li><strong>Theo dõi nghiệp vụ</strong> Mở các tab <b>Vi phạm</b>, <b>Khó khăn</b>, <b>Sinh hoạt</b> và <b>Báo cáo</b> để kiểm tra nhanh các nội dung cần xử lý.</li>
+                    <li><strong>Theo dõi nghiệp vụ</strong> Mở các tab <b>Khó khăn</b> và <b>Báo cáo</b> để kiểm tra nhanh các nội dung cần xử lý.</li>
                     <li><strong>Xuất và lưu báo cáo</strong> Bấm <b>Excel</b> hoặc <b>PDF</b> tại từng tab để tải danh sách/báo cáo phục vụ tổng hợp, đối chiếu và lưu trữ.</li>
                     <li><strong>Bảo mật tài khoản</strong> Bấm <b>Đổi mật khẩu</b> để cập nhật mật khẩu mới tối thiểu 6 chữ số; luôn bấm <b>Đăng xuất</b> khi dùng xong trên máy dùng chung.</li>
                 </ol>
@@ -1748,7 +1726,6 @@ tbody tr:hover td {
         <!-- STATS -->
         <div class="stats-grid no-pdf">
             <div class="stat-card sc-blue"><div class="stat-header"><span class="stat-title">Tổng SV</span><div class="stat-icon"><i class="fa-solid fa-users"></i></div></div><div class="stat-value" id="totalSV">0</div></div>
-            <div class="stat-card sc-red"><div class="stat-header"><span class="stat-title">Vi Phạm</span><div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div></div><div class="stat-value" id="totalVio">0</div></div>
             <div class="stat-card sc-yellow"><div class="stat-header"><span class="stat-title">Khó Khăn</span><div class="stat-icon"><i class="fa-solid fa-hand-holding-heart"></i></div></div><div class="stat-value" id="totalDiff">0</div></div>
             <div class="stat-card sc-purple"><div class="stat-header"><span class="stat-title">Đội TNXK</span><div class="stat-icon"><i class="fa-solid fa-shirt"></i></div></div><div class="stat-value" id="totalTNXK">0</div></div>
             <div class="stat-card sc-green"><div class="stat-header"><span class="stat-title">Đã Nộp Sổ</span><div class="stat-icon"><i class="fa-solid fa-book-bookmark"></i></div></div><div class="stat-value" id="totalBook">0</div></div>
@@ -1757,9 +1734,7 @@ tbody tr:hover td {
         <!-- NAVIGATION -->
         <div class="nav-wrapper no-pdf">
             <div class="nav-item active" onclick="switchTab('list', this)"><i class="fa-solid fa-list-ul"></i> Tổng hợp</div>
-            <div class="nav-item danger-tab" onclick="switchTab('violation', this)"><i class="fa-solid fa-circle-exclamation"></i> Vi phạm</div>
             <div class="nav-item" onclick="switchTab('difficulty', this)"><i class="fa-solid fa-heart"></i> Khó khăn</div>
-            <div class="nav-item" onclick="switchTab('attendance', this)"><i class="fa-solid fa-calendar-check"></i> Sinh hoạt</div>
             <div class="nav-item" onclick="switchTab('stats', this)"><i class="fa-solid fa-chart-pie"></i> Báo cáo</div>
         </div>
 
@@ -1769,7 +1744,7 @@ tbody tr:hover td {
             <div class="filter-section no-pdf">
                 <div class="filter-group" style="grid-column: span 1;">
                     <label>Tìm kiếm</label>
-                    <input type="text" id="f_search" class="form-control" placeholder="Tên, MSSV..." oninput="applyFilters()">
+                    <input type="text" id="f_search" class="form-control" placeholder="Tên, MSSV..." oninput="debouncedApplyFilters()">
                 </div>
 
                 <div class="filter-group">
@@ -1811,26 +1786,13 @@ tbody tr:hover td {
                     <table>
                         <thead>
                             <tr>
-                                <th>MSSV</th><th>Họ và Tên</th><th>Lớp</th><th>SĐT</th><th>Giới tính</th><th>Trực TNXK</th><th>Sổ Đoàn</th><th style="text-align:center">Lỗi</th>
+                                <th>MSSV</th><th>Họ và Tên</th><th>Lớp</th><th>SĐT</th><th>Giới tính</th><th>Trực TNXK</th><th>Sổ Đoàn</th>
                             </tr>
                         </thead>
                         <tbody id="tbodyList"></tbody>
                     </table>
                 </div>
             </div>
-        </div>
-
-        <!-- VIEW: VIOLATION -->
-        <div id="violationView" class="view-section">
-            <div class="pdf-header"><h2>DANH SÁCH SINH VIÊN VI PHẠM</h2></div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px" class="no-pdf">
-                <h3 style="color:var(--danger)"><i class="fa-solid fa-triangle-exclamation"></i> Danh sách Vi Phạm</h3>
-                <div class="action-group">
-                    <button class="btn btn-red" onclick="exportExcel('violation')"><i class="fa-solid fa-file-excel"></i> Xuất Excel</button>
-                    <button class="btn btn-outline" onclick="exportPDF('violationView', 'DS_Vi_Pham')"><i class="fa-solid fa-file-pdf"></i> Xuất PDF</button>
-                </div>
-            </div>
-            <div class="table-wrapper"><div class="table-scroll"><table><thead><tr><th>STT</th><th>MSSV</th><th>Họ Tên</th><th>Lớp</th><th>Nội dung</th></tr></thead><tbody id="tbodyViolation"></tbody></table></div></div>
         </div>
 
         <!-- VIEW: DIFFICULTY -->
@@ -1845,37 +1807,6 @@ tbody tr:hover td {
             </div>
             <div class="table-wrapper"><div class="table-scroll"><table><thead><tr><th>MSSV</th><th>Họ Tên</th><th>Lớp</th><th>SĐT</th><th>Mô tả</th></tr></thead><tbody id="tbodyDifficulty"></tbody></table></div></div>
         </div>
-        <!-- VIEW: ATTENDANCE (NEW) -->
-        <div id="attendanceView" class="view-section">
-            <div class="pdf-header"><h2>THỐNG KÊ HOẠT ĐỘNG CHI ĐOÀN</h2></div>
-            <div class="filter-section no-pdf">
-                <div class="filter-group">
-                    <label>Chọn tháng</label>
-                    <select id="f_month" class="form-control" onchange="renderAttendance()"></select>
-                </div>
-                <div class="filter-group" style="grid-column: span 2;"></div>
-                <div class="filter-group action-group">
-                    <button class="btn btn-blue" onclick="exportExcel('attendance')"><i class="fa-solid fa-file-excel"></i> Excel</button>
-                    <button class="btn btn-outline" onclick="exportPDF('attendanceView', 'Thong_Ke_Hoat_Dong')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
-                </div>
-            </div>
-            <div class="table-wrapper">
-                <div class="table-scroll">
-                    <table>
-                        <thead>
-                            <tr style="background: #333; color: white;">
-                                <th style=" color:#000000">Chi đoàn</th>
-                                <th style="text-align:center; color:#000000">Sinh hoạt</th>
-                                <th style="text-align:center; color:#000000">Biên bản</th>
-                                <th style="text-align:center; color:#000000">Minh chứng</th>
-                                <th style="text-align:center; color:#000000">Trạng thái</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbodyAttendance"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
         <!-- VIEW: STATS -->
         <div id="statsView" class="view-section">
             <div class="pdf-header"><h2>BÁO CÁO TỔNG HỢP CHI ĐOÀN</h2></div>
@@ -1886,7 +1817,7 @@ tbody tr:hover td {
                     <button class="btn btn-outline" onclick="exportPDF('statsView', 'Bao_Cao_Chi_Doan')"><i class="fa-solid fa-file-pdf"></i> Xuất PDF</button>
                 </div>
             </div>
-            <div class="table-wrapper"><div class="table-scroll"><table id="statsTable"><thead><tr><th>STT</th><th>Chi đoàn</th><th>Tổng SV</th><th>Nam</th><th>Nữ</th><th>Lượt trực</th><th>Lỗi</th><th>Đã nộp sổ (Sổ/SS)</th></tr></thead><tbody id="tbodyStats"></tbody></table></div></div>
+            <div class="table-wrapper"><div class="table-scroll"><table id="statsTable"><thead><tr><th>STT</th><th>Chi đoàn</th><th>Tổng SV</th><th>Nam</th><th>Nữ</th><th>Lượt trực</th><th>Đã nộp sổ (Sổ/SS)</th></tr></thead><tbody id="tbodyStats"></tbody></table></div></div>
         </div>
 
         <footer class="site-footer no-pdf">
@@ -1907,9 +1838,7 @@ tbody tr:hover td {
     const URLS = {
         STUDENTS: "https://script.googleusercontent.com/macros/echo?user_content_key=AWDtjMX9FLp4oX3vJaTj90qTFvr0t-Sgf7W3dNNk3C6j7GNu6f_hBlw14IBFpy7yfvlo2uveSNNzvL6AWoNAP9FvkDUnXMqO42ilbyvlL8PLSga4NxSbfAsR0pkDG2-eOdAIKevqMaGMKuXDIjPpyOMGBKsh846Us9462ZqhmvosEk7LiTy9X9ZfX-2V1u7ex25Mjx0X5icv-SSDkUVQ4jYVBq7H25tBiQK5n77qHXVYY35JXBcPT664cDQnAXUf-SGuzEv4mzf1WlPHscvgufS_UqR8ItduyQ&lib=MnZ-BH3wxLX8N8Jnfkq6uN9GlEg2Jk7c7",
         BOOKS: "https://opensheet.elk.sh/12BNuvpjajh81Dsuuo_6NdROegNgu6reCp8KYttTnprc/TONG HOP",
-        VIOLATIONS: "https://opensheet.elk.sh/110EmYT7ecjpCMw-LcLtTDx0iYpWraR8jwbAIK_9Jyew/VIPHAM",
         TNXK: "https://opensheet.elk.sh/1WagQ3FSkESeaYWZurfH2XmjXKB7TdSTxa29k4-nNceM/KET%20QUA",
-        ATTENDANCE: "https://script.googleusercontent.com/macros/echo?user_content_key=AWDtjMX6EX-Qc2vwYNsFz1L6GE8Qfwe4ymW38EwKua1tv85RtyezoMEE3FOcpKZtJI9wfi87sNd6wtEFwAD1kDSiRzuH6BHzs4KCXuG6pUqdiUA1ELfgUpyAgFh7D5f8ADTcD3nCEDkdpr-QiqwE-e-ooRUueDNexwdaGGy037Zb5Wu2j3SGAW-30rn4_1c3NWvaqA8H_g3Vjt0zwvitXkSlrNDoe_xCTKgMCGggWk2r5cbp0NLecqmRCAp2HKQisX1eHz4NS5PKycNkXqfwcew3AxvL6YtLsQ&lib=MyGv6BSmZqHMfAVEPbzjET141DSydvJkJ",
         ACCOUNTS: ACCOUNTS_API_URL
     };
 
@@ -1924,8 +1853,6 @@ tbody tr:hover td {
         FAMILY: "Tóm tắt hoàn cảnh gia đình:",
         BOOK_MSSV: "MSSV",
         BOOK_STATUS: "Đã nộp sổ Đoàn",
-        VIO_MSSV: "MSSV",
-        VIO_CONTENT: "Ghi chú",
         TNXK_MSSV: "MSSV",
         TNXK_DATE: "Ngày",
         TNXK_CHECKIN: "Điểm danh"
@@ -1933,7 +1860,6 @@ tbody tr:hover td {
 
     let globalData = [];
     let selectedClasses = [];
-    let attendanceData = { months: [], data: [] };
 
     const formatName = (str) => str ? str.toLowerCase().replace(/(?:^|\s)\S/g, a => a.toUpperCase()) : "";
 
@@ -1947,153 +1873,171 @@ tbody tr:hover td {
         document.getElementById("classCheckboxList").classList.toggle("show");
     }
 
-    async function loadData() {
+    // ==================== TỐI ƯU LOAD DATA ====================
+    const CACHE_TTL = 5 * 60 * 1000; // cache 5 phút để mở lại tab nhanh hơn
+    const renderedTabs = new Set();
+    let statsCache = null;
+    let filterTimer = null;
+
+    function safeJsonParse(text, fallback = null) {
+        try { return JSON.parse(text); } catch (_) { return fallback; }
+    }
+
+    async function fetchJsonCached(key, url, fallback = []) {
+        const cacheKey = `cache_${key}`;
+        const now = Date.now();
+        const cached = safeJsonParse(sessionStorage.getItem(cacheKey));
+
+        if (cached && cached.time && (now - cached.time < CACHE_TTL)) {
+            return cached.data ?? fallback;
+        }
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
         try {
-            const [students, books, violations, tnxkData, attendance] = await Promise.all([
-                fetch(URLS.STUDENTS).then(r => r.json()),
-                fetch(URLS.BOOKS).then(r => r.json()),
-                fetch(URLS.VIOLATIONS).then(r => r.json().catch(() => [])),
-                fetch(URLS.TNXK).then(r => r.json().catch(() => [])),
-                fetch(URLS.ATTENDANCE).then(r => r.json().catch(() => ({ months: [], data: [] })))
-            ]);
+            const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            sessionStorage.setItem(cacheKey, JSON.stringify({ time: now, data }));
+            return data ?? fallback;
+        } catch (error) {
+            console.warn(`Không tải được ${key}, dùng cache cũ nếu có:`, error);
+            if (cached && cached.data) return cached.data;
+            return fallback;
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
 
-            attendanceData = attendance;
+    function parseVNDate(dateText = '') {
+        const match = String(dateText).match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+        if (!match) return null;
+        const day = parseInt(match[1], 10);
+        const month = parseInt(match[2], 10);
+        const year = parseInt(match[3].length === 2 ? `20${match[3]}` : match[3], 10);
+        const date = new Date(year, month - 1, day);
+        return Number.isNaN(date.getTime()) ? null : date;
+    }
 
-            const vioMap = {};
-            violations.forEach(v => {
-                const mssv = v[COLS.VIO_MSSV]?.toString().trim();
-                if(mssv && v[COLS.VIO_CONTENT]) {
-                    if(!vioMap[mssv]) vioMap[mssv] = [];
-                    vioMap[mssv].push(v[COLS.VIO_CONTENT]);
-                }
-            });
+    async function loadRawSources() {
+        const [students, books, tnxkData] = await Promise.all([
+            fetchJsonCached('students', URLS.STUDENTS, []),
+            fetchJsonCached('books', URLS.BOOKS, []),
+            fetchJsonCached('tnxk', URLS.TNXK, [])
+        ]);
+        return { students, books, tnxkData };
+    }
 
-            const bookMap = {};
-            books.forEach(b => {
-                const mssv = b[COLS.BOOK_MSSV]?.toString().trim();
-                if(mssv) bookMap[mssv] = b[COLS.BOOK_STATUS];
-            });
+    function buildGlobalData({ students = [], books = [], tnxkData = [] }) {
 
-            const tnxkMap = {};
-            const TNXK_START_DATE = new Date(2025, 11, 29); // 29/12/2025
-            
-            const parseVNDate = (dateText) => {
-                const match = dateText.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
-                if (!match) return null;
-                const day = parseInt(match[1], 10);
-                const month = parseInt(match[2], 10);
-                const year = parseInt(match[3].length === 2 ? `20${match[3]}` : match[3], 10);
-                const date = new Date(year, month - 1, day);
-                return Number.isNaN(date.getTime()) ? null : date;
+        const bookMap = new Map();
+        for (const b of books) {
+            const mssv = b[COLS.BOOK_MSSV]?.toString().trim();
+            if (mssv) bookMap.set(mssv, b[COLS.BOOK_STATUS]);
+        }
+
+        const tnxkMap = new Map();
+        const TNXK_START_DATE = new Date(2025, 11, 29); // 29/12/2025
+        for (const item of tnxkData) {
+            const mssv = item[COLS.TNXK_MSSV]?.toString().trim();
+            if (!mssv) continue;
+
+            const diemDanh = item[COLS.TNXK_CHECKIN]?.toString().toLowerCase().trim();
+            const ngayDate = parseVNDate(item[COLS.TNXK_DATE]?.toString().trim() || '');
+            if (!ngayDate || ngayDate < TNXK_START_DATE) continue;
+
+            if (["x", "1", "v"].includes(diemDanh)) {
+                tnxkMap.set(mssv, (tnxkMap.get(mssv) || 0) + 1);
+            }
+        }
+
+        const seen = new Set();
+        let data = students.filter(s => {
+            const mssv = s[COLS.MSSV]?.toString().trim();
+            if (!mssv || seen.has(mssv)) return false;
+            seen.add(mssv);
+            return true;
+        }).map(s => {
+            const mssv = s[COLS.MSSV].toString().trim();
+            const rawBook = bookMap.get(mssv) || '';
+            const check = rawBook.toString().trim().toLowerCase();
+            let bCode = 'MISSING';
+            let bLabel = 'Chưa nộp';
+
+            if (check === 'x') {
+                bCode = 'OK';
+                bLabel = 'Thiếu tin';
+            } else if (check.length > 0) {
+                bCode = 'OK';
+                bLabel = rawBook;
+            }
+
+            return {
+                mssv,
+                name: formatName(s[COLS.NAME]),
+                class: s[COLS.CLASS],
+                phone: s[COLS.PHONE]?.toString() || '',
+                gender: s[COLS.GENDER],
+                dob: s[COLS.DOB]?.toString()?.trim() || '',
+                isHard: s[COLS.HARD] === 'Có',
+                family: s[COLS.FAMILY],
+                bookCode: bCode,
+                bookLabel: bLabel,
+                tnxkCount: tnxkMap.get(mssv) || 0
             };
-            
-            tnxkData.forEach(item => {
-                const mssv = item[COLS.TNXK_MSSV]?.toString().trim();
-                if (!mssv) return;
+        });
 
-                const diemDanh = item[COLS.TNXK_CHECKIN]?.toString().toLowerCase().trim();
-                const ngayText = item[COLS.TNXK_DATE]?.toString().trim() || "";
-                const ngayDate = parseVNDate(ngayText);
+        data = filterDataByPermission(data);
+        return data;
+    }
 
-                // Đồng bộ 100% logic với bxh.html: chỉ đếm bản ghi có ngày hợp lệ >= 29/12/2025
-                if (!ngayDate || ngayDate < TNXK_START_DATE) return;
+    async function loadData() {
+        const loading = document.getElementById('loading-screen');
+        try {
+            loading.style.display = 'flex';
+            const sources = await loadRawSources();
+            globalData = buildGlobalData(sources);
+            statsCache = null;
+            renderedTabs.clear();
 
-                if (["x", "1", "v"].includes(diemDanh)) {
-                    tnxkMap[mssv] = (tnxkMap[mssv] || 0) + 1;
-                }
-            });
-            
-            console.log('TNXK Map (từ 29/12/2025):', tnxkMap);
-            console.log('Tổng sinh viên có TNXK:', Object.keys(tnxkMap).filter(k => tnxkMap[k] > 0).length);
-
-            const seen = new Set();
-           globalData = students.filter(s => {
-                const mssv = s[COLS.MSSV]?.toString().trim();
-                if (!mssv || seen.has(mssv)) return false;
-                seen.add(mssv);
-                return true;
-            }).map(s => {
-                const mssv = s[COLS.MSSV].toString().trim();
-                let rawBook = bookMap[mssv] || "";
-                let check = rawBook.toString().trim().toLowerCase();
-                
-                let bCode = "MISSING", bLabel = "Chưa nộp";
-                
-                // FIX: "x" (Thiếu tin) bây giờ được tính là OK (Đã nộp)
-                if (check === "x") { 
-                    bCode = "OK"; 
-                    bLabel = "Thiếu tin"; 
-                } 
-                else if (check.length > 0) { 
-                    bCode = "OK"; 
-                    bLabel = rawBook; 
-                }
-
-                return {
-                    mssv, name: formatName(s[COLS.NAME]), class: s[COLS.CLASS],
-                    phone: s[COLS.PHONE]?.toString() || "", gender: s[COLS.GENDER],
-                    dob: s[COLS.DOB]?.toString()?.trim() || "",
-                    isHard: s[COLS.HARD] === "Có", family: s[COLS.FAMILY],
-                    bookCode: bCode, bookLabel: bLabel,
-                    violations: vioMap[mssv] || [], tnxkCount: tnxkMap[mssv] || 0
-                };
-            });
-
-            renderAll();
-            document.getElementById("loading-screen").style.display = "none";
-            document.getElementById("lastUpdate").innerHTML = `<i class="fa-regular fa-clock"></i> Cập nhật: ${new Date().toLocaleTimeString('vi-VN')}`;
+            renderInitialView();
+            loading.style.display = 'none';
+            document.getElementById('lastUpdate').innerHTML = `<i class="fa-regular fa-clock"></i> Cập nhật: ${new Date().toLocaleTimeString('vi-VN')}`;
         } catch (e) {
             console.error(e);
-            alert("Lỗi tải dữ liệu!");
+            loading.style.display = 'none';
+            alert('Lỗi tải dữ liệu! Vui lòng kiểm tra lại API hoặc kết nối mạng.');
         }
     }
-    function initAttendanceFilter() {
-        const select = document.getElementById("f_month");
-        select.innerHTML = attendanceData.months.map(m => `<option value="${m}">Tháng ${m}</option>`).join('');
-    }
 
-    function renderAttendance() {
-        const monthSelect = document.getElementById("f_month");
-        const tbody = document.getElementById("tbodyAttendance");
-
-        if (!attendanceData.data.length) {
-            tbody.innerHTML = "";
-            return;
-        }
-
-        const month = monthSelect.value || attendanceData.months[0];
-        if (!monthSelect.value && month) {
-            monthSelect.value = month;
-        }
-
-        tbody.innerHTML = attendanceData.data.map(item => {
-            const mData = item.months?.[month];
-            if (!mData) return "";
-            const isDone = mData.status === "Hoàn thành";
-            return `
-                <tr>
-                    <td style="font-weight:600">${item.chiDoan}</td>
-                    <td style="text-align:center">${mData.sinhHoat ? '<i class="fa-solid fa-square-check check-icon"></i>' : '<i class="fa-solid fa-square-xmark x-icon"></i>'}</td>
-                    <td style="text-align:center">${mData.bienBan ? '<i class="fa-solid fa-square-check check-icon"></i>' : '<i class="fa-solid fa-square-xmark x-icon"></i>'}</td>
-                    <td style="text-align:center">${mData.minhChung ? '<i class="fa-solid fa-square-check check-icon"></i>' : '<i class="fa-solid fa-square-xmark x-icon"></i>'}</td>
-                    <td class="status-cell ${isDone ? 'bg-success-soft' : 'bg-danger-soft'}">${mData.status}</td>
-                </tr>
-            `;
-        }).join('');
-    }
-
-    function renderAll() {
+    function renderInitialView() {
         updateDashboard();
         populateClassCheckboxes();
+
+        if (currentUser && currentUser.role !== 'admin' && currentUser.chiDoan !== 'ALL') {
+            selectedClasses = [currentUser.chiDoan];
+            const checkbox = document.querySelector(`.class-cb[value="${CSS.escape(currentUser.chiDoan)}"]`);
+            if (checkbox) checkbox.checked = true;
+            updateSelectedClassText();
+        }
+
         applyFilters();
-        renderSubViews();
-        initAttendanceFilter();
-        renderAttendance();
+    }
+
+    function updateSelectedClassText() {
+        const text = document.getElementById('selectedClassText');
+        if (selectedClasses.length === 0) text.innerText = 'Tất cả lớp';
+        else if (selectedClasses.length === 1) text.innerText = selectedClasses[0];
+        else text.innerText = `Đã chọn ${selectedClasses.length} lớp`;
+    }
+
+    function debouncedApplyFilters() {
+        clearTimeout(filterTimer);
+        filterTimer = setTimeout(applyFilters, 120);
     }
 
     function updateDashboard() {
         document.getElementById("totalSV").innerText = globalData.length;
-        document.getElementById("totalVio").innerText = globalData.filter(d => d.violations.length > 0).length;
         document.getElementById("totalDiff").innerText = globalData.filter(d => d.isHard).length;
         document.getElementById("totalTNXK").innerText = globalData.filter(d => d.tnxkCount > 0).length;
         document.getElementById("totalBook").innerText = globalData.filter(d => d.bookCode === "OK").length;
@@ -2118,10 +2062,7 @@ tbody tr:hover td {
     function updateClassSelection() {
         const checked = document.querySelectorAll('.class-cb:checked');
         selectedClasses = Array.from(checked).map(cb => cb.value);
-        const text = document.getElementById("selectedClassText");
-        if (selectedClasses.length === 0) text.innerText = "Tất cả lớp";
-        else if (selectedClasses.length === 1) text.innerText = selectedClasses[0];
-        else text.innerText = `Đã chọn ${selectedClasses.length} lớp`;
+        updateSelectedClassText();
         applyFilters();
     }
 
@@ -2153,49 +2094,54 @@ tbody tr:hover td {
         <span class="tag-dot"></span>${item.bookLabel}
     </span>
 </td>
-                <td style="text-align:center">${item.violations.length > 0 ? `<div class="vio-badge vio-yes">${item.violations.length}</div>` : `<div class="vio-badge vio-no"><i class="fa-solid fa-check"></i></div>`}</td>
             </tr>
         `).join('');
     }
+function renderDifficultyView() {
+        document.getElementById('tbodyDifficulty').innerHTML = globalData
+            .filter(d => d.isHard)
+            .map(d => `
+                <tr><td class="mono-font">${d.mssv}</td><td>${d.name}</td><td>${d.class}</td><td>${d.phone}</td><td>${d.family || ''}</td></tr>
+            `).join('');
+        renderedTabs.add('difficulty');
+    }
 
-    function renderSubViews() {
-        // Vi phạm
-        document.getElementById("tbodyViolation").innerHTML = globalData.filter(d => d.violations.length > 0).map((d, i) => `
-            <tr><td>${i+1}</td><td class="mono-font">${d.mssv}</td><td>${d.name}</td><td>${d.class}</td><td style="color:var(--danger)">${d.violations.join(", ")}</td></tr>
-        `).join('');
-
-        // Khó khăn
-        document.getElementById("tbodyDifficulty").innerHTML = globalData.filter(d => d.isHard).map(d => `
-            <tr><td class="mono-font">${d.mssv}</td><td>${d.name}</td><td>${d.class}</td><td>${d.phone}</td><td>${d.family}</td></tr>
-        `).join('');
-
-        // Thống kê chi đoàn
+    function renderStatsView() {
         const stats = getStatsData();
-        document.getElementById("tbodyStats").innerHTML = stats.map((row, i) => `
+        document.getElementById('tbodyStats').innerHTML = stats.map((row, i) => `
             <tr>
-                <td>${i+1}</td>
+                <td>${i + 1}</td>
                 <td><b>${row.class}</b></td>
                 <td>${row.total}</td>
                 <td>${row.nam}</td>
                 <td>${row.nu}</td>
                 <td>${row.tnxk}</td>
-                <td style="color:var(--danger)">${row.vio}</td>
                 <td style="color:var(--success); font-weight:700">${row.book}/${row.total}</td>
             </tr>
         `).join('');
+        renderedTabs.add('stats');
+    }
+
+    function renderTabIfNeeded(tab) {
+        if (tab === 'list') return;
+        if (renderedTabs.has(tab)) return;
+        if (tab === 'difficulty') renderDifficultyView();
+        if (tab === 'stats') renderStatsView();
     }
 
     function getStatsData() {
+        if (statsCache) return statsCache;
         const statsObj = {};
         globalData.forEach(s => {
-            if(!statsObj[s.class]) statsObj[s.class] = { class: s.class, total:0, nam:0, nu:0, tnxk:0, vio:0, book:0 };
-            statsObj[s.class].total++;
-            if(s.gender === "Nam") statsObj[s.class].nam++; else statsObj[s.class].nu++;
-            statsObj[s.class].tnxk += s.tnxkCount;
-            if(s.violations.length > 0) statsObj[s.class].vio++;
-            if(s.bookCode === "OK") statsObj[s.class].book++;
+            const className = s.class || 'Chưa rõ';
+            if(!statsObj[className]) statsObj[className] = { class: className, total:0, nam:0, nu:0, tnxk:0, book:0 };
+            statsObj[className].total++;
+            if(s.gender === 'Nam') statsObj[className].nam++; else statsObj[className].nu++;
+            statsObj[className].tnxk += s.tnxkCount;
+            if(s.bookCode === 'OK') statsObj[className].book++;
         });
-        return Object.values(statsObj).sort((a,b) => a.class.localeCompare(b.class));
+        statsCache = Object.values(statsObj).sort((a,b) => a.class.localeCompare(b.class));
+        return statsCache;
     }
 
     function switchTab(tab, btn) {
@@ -2203,60 +2149,97 @@ tbody tr:hover td {
         document.querySelectorAll('.view-section').forEach(e => e.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(tab + 'View').classList.add('active');
+        renderTabIfNeeded(tab);
     }
 
     /** 
      * FIX: EXPORT EXCEL THEO DỮ LIỆU GỐC 
      */
-  function exportExcel(type) {
-    let dataToExport = [];
-    let filename = "Bao_Cao_";
-
-    if (type === 'list') {
-        dataToExport = getFilteredData().map(s => ({
-            "MSSV": s.mssv, "Họ Tên": s.name, "Lớp": s.class, "SĐT": s.phone, "Giới tính": s.gender, "Lượt trực": s.tnxkCount, "Sổ Đoàn": s.bookLabel, "Số lỗi": s.violations.length
-        }));
-        filename += "Tong_Hop";
-    } else if (type === 'violation') {
-        dataToExport = globalData.filter(d => d.violations.length > 0).map(s => ({
-            "MSSV": s.mssv, "Họ Tên": s.name, "Lớp": s.class, "Vi phạm": s.violations.join(", ")
-        }));
-        filename += "Vi_Pham";
-    } else if (type === 'difficulty') {
-        dataToExport = globalData.filter(d => d.isHard).map(s => ({
-            "MSSV": s.mssv, "Họ Tên": s.name, "Lớp": s.class, "SĐT": s.phone, "Hoàn cảnh": s.family
-        }));
-        filename += "Kho_Khan";
-    } else if (type === 'stats') {
-        dataToExport = getStatsData().map(r => ({
-            "Chi đoàn": r.class, "Tổng SV": r.total, "Nam": r.nam, "Nữ": r.nu, "Tổng lượt trực": r.tnxk, "Số SV vi phạm": r.vio, "Đã nộp sổ": r.book
-        }));
-        filename += "Thong_Ke_Chi_Doan";
-    } 
-    // THÊM MỚI: Xuất báo cáo sinh hoạt
-    else if (type === 'attendance') {
-        const selectedMonth = document.getElementById("f_month").value;
-        dataToExport = attendanceData.data.map(item => {
-            const mData = item.months?.[selectedMonth];
-            return {
-                "Chi đoàn": item.chiDoan,
-                "Tháng": selectedMonth,
-                "Sinh hoạt": mData?.sinhHoat ? "X" : "",
-                "Biên bản": mData?.bienBan ? "X" : "",
-                "Minh chứng": mData?.minhChung ? "X" : "",
-                "Trạng thái": mData?.status || "Chưa hoàn thành"
-            };
+    function loadScriptOnce(src, globalName) {
+        if (globalName && window[globalName]) return Promise.resolve();
+        return new Promise((resolve, reject) => {
+            const existed = Array.from(document.scripts).find(s => s.src === src);
+            if (existed) {
+                existed.addEventListener('load', resolve, { once: true });
+                existed.addEventListener('error', reject, { once: true });
+                return;
+            }
+            const script = document.createElement('script');
+            script.src = src;
+            script.async = true;
+            script.onload = resolve;
+            script.onerror = () => reject(new Error(`Không tải được thư viện: ${src}`));
+            document.head.appendChild(script);
         });
-        filename += "Sinh_Hoat_Thang_" + selectedMonth;
     }
 
-    if (dataToExport.length === 0) return alert("Không có dữ liệu để xuất!");
+    async function ensureXLSX() {
+        await loadScriptOnce('https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js', 'XLSX');
+    }
 
-    const wb = XLSX.utils.book_new();
-    const ws = XLSX.utils.json_to_sheet(dataToExport);
-    XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
-    XLSX.writeFile(wb, `${filename}_${new Date().getTime()}.xlsx`);
-}
+    async function ensureHtml2Pdf() {
+        await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js', 'html2pdf');
+    }
+
+    /** 
+     * EXPORT EXCEL THEO DỮ LIỆU GỐC - thư viện chỉ tải khi bấm xuất
+     */
+    async function exportExcel(type) {
+        let dataToExport = [];
+        let filename = 'Bao_Cao_';
+
+        if (type === 'list') {
+            dataToExport = getFilteredData().map(s => ({
+                'MSSV': s.mssv, 'Họ Tên': s.name, 'Lớp': s.class, 'SĐT': s.phone, 'Giới tính': s.gender, 'Lượt trực': s.tnxkCount, 'Sổ Đoàn': s.bookLabel
+            }));
+            filename += 'Tong_Hop';
+        } else if (type === 'difficulty') {
+            dataToExport = globalData.filter(d => d.isHard).map(s => ({
+                'MSSV': s.mssv, 'Họ Tên': s.name, 'Lớp': s.class, 'SĐT': s.phone, 'Hoàn cảnh': s.family
+            }));
+            filename += 'Kho_Khan';
+        } else if (type === 'stats') {
+            dataToExport = getStatsData().map(r => ({
+                'Chi đoàn': r.class, 'Tổng SV': r.total, 'Nam': r.nam, 'Nữ': r.nu, 'Tổng lượt trực': r.tnxk, 'Đã nộp sổ': r.book
+            }));
+            filename += 'Thong_Ke_Chi_Doan';
+        }
+
+        if (dataToExport.length === 0) return alert('Không có dữ liệu để xuất!');
+
+        try {
+            await ensureXLSX();
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.json_to_sheet(dataToExport);
+            XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+            XLSX.writeFile(wb, `${filename}_${Date.now()}.xlsx`);
+        } catch (error) {
+            console.error(error);
+            alert('Không tải được thư viện xuất Excel. Vui lòng kiểm tra mạng và thử lại.');
+        }
+    }
+
+    async function exportPDF(viewId, filename) {
+        const element = document.getElementById(viewId);
+        if (!element) return alert('Không tìm thấy nội dung để xuất PDF!');
+
+        try {
+            await ensureHtml2Pdf();
+            document.body.classList.add('pdf-mode');
+            await html2pdf().set({
+                margin: 8,
+                filename: `${filename}_${Date.now()}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+            }).from(element).save();
+        } catch (error) {
+            console.error(error);
+            alert('Không xuất được PDF. Vui lòng thử lại.');
+        } finally {
+            document.body.classList.remove('pdf-mode');
+        }
+    }
 
     // ==================== AUTHENTICATION & SESSION ====================
     let currentUser = null;
@@ -2563,40 +2546,6 @@ tbody tr:hover td {
         // User thường chỉ xem chi đoàn của mình
         return data.filter(item => item.class === currentUser.chiDoan);
     }
-
-    // Override globalData sau khi load
-    const originalLoadData = loadData;
-    loadData = async function() {
-        await originalLoadData();
-        // Lọc dữ liệu theo quyền
-        globalData = filterDataByPermission(globalData);
-        
-        // Nếu là user thường, tự động chọn chi đoàn của mình
-        if (currentUser && currentUser.role !== 'admin' && currentUser.chiDoan !== 'ALL') {
-            selectedClasses = [currentUser.chiDoan];
-            const checkbox = document.querySelector(`.class-cb[value="${currentUser.chiDoan}"]`);
-            if (checkbox) checkbox.checked = true;
-            updateClassSelection();
-        }
-        
-        renderAll();
-    };
-
-    // Override renderAttendance để lọc theo quyền
-    const originalRenderAttendance = renderAttendance;
-    renderAttendance = function() {
-        if (currentUser && currentUser.role !== 'admin' && currentUser.chiDoan !== 'ALL') {
-            // Lọc chỉ hiển thị chi đoàn của user
-            const originalData = attendanceData.data;
-            attendanceData.data = attendanceData.data.filter(item => item.chiDoan === currentUser.chiDoan);
-            originalRenderAttendance();
-            attendanceData.data = originalData; // Restore
-        } else {
-            originalRenderAttendance();
-        }
-    };
-
-
     // ==================== PUBLIC LOOKUP (NO LOGIN REQUIRED) ====================
     function normalizeLookupText(text) {
         return (text || '').toString().trim().replace(/\s+/g, ' ').toLowerCase();
@@ -2641,12 +2590,7 @@ tbody tr:hover td {
         lookupBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang tra cứu...';
 
         try {
-            const [students, books, violations, tnxkData] = await Promise.all([
-                fetch(URLS.STUDENTS).then(r => r.json()),
-                fetch(URLS.BOOKS).then(r => r.json()),
-                fetch(URLS.VIOLATIONS).then(r => r.json().catch(() => [])),
-                fetch(URLS.TNXK).then(r => r.json().catch(() => []))
-            ]);
+            const { students, books, tnxkData } = await loadRawSources();
 
             const foundStudent = students.find(s =>
                 normalizeLookupText(s[COLS.NAME]) === name &&
@@ -2689,16 +2633,6 @@ tbody tr:hover td {
             const tnxkInfo = tnxkData.filter(item => item[COLS.TNXK_MSSV]?.toString().trim() === mssv);
             const tnxkDates = [];
             const TNXK_START_DATE = new Date(2025, 11, 29); // 29/12/2025
-            
-            const parseVNDate = (dateText) => {
-                const match = dateText.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
-                if (!match) return null;
-                const day = parseInt(match[1], 10);
-                const month = parseInt(match[2], 10);
-                const year = parseInt(match[3].length === 2 ? `20${match[3]}` : match[3], 10);
-                const date = new Date(year, month - 1, day);
-                return Number.isNaN(date.getTime()) ? null : date;
-            };
             const formatVNDate = (date) => date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
             tnxkInfo.forEach(item => {
@@ -2719,11 +2653,6 @@ tbody tr:hover td {
                 student.tnxkDateRange = `Hệ thống ghi nhận TNXK từ ngày ${formatVNDate(tnxkDates[0])} đến ngày ${formatVNDate(tnxkDates[tnxkDates.length - 1])}.`;
             } else {
                 student.tnxkDateRange = 'Hệ thống ghi nhận TNXK từ ngày 29/12/2025 đến hiện tại.';
-            }
-
-            const vios = violations.filter(v => v[COLS.VIO_MSSV]?.toString().trim() === mssv);
-            if (!student.tnxkCount && vios.length) {
-                // không dùng, chỉ giữ dữ liệu đồng bộ với các nguồn
             }
 
             displayPublicLookupResult(student);
